@@ -1,12 +1,29 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="locked">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a0507">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LMC Studios ™">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Inscripción | LMC Studios ™">
+<meta property="og:description" content="Formulario para eventos oficiales de LMC Studios ™.">
+<meta property="og:url" content="https://lmcstudios.art/inscripcion">
+<meta property="og:image" content="https://lmcstudios.art/assets/og/inscripcion.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Formulario para eventos oficiales de LMC Studios ™">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@LMCStudi0s">
+<meta name="twitter:title" content="Inscripción | LMC Studios ™">
+<meta name="twitter:description" content="Formulario para eventos oficiales de LMC Studios ™.">
+<meta name="twitter:image" content="https://lmcstudios.art/assets/og/inscripcion.png">
+<meta name="twitter:image:alt" content="Formulario para eventos oficiales de LMC Studios ™">
 <title>Inscripción | LMC Studios ™</title>
-<meta name="description" content="Formulario de inscripción de LMC Studios ™ para el desafío de cocina en Minecraft.">
-<link rel="icon" href="assets/logolmc.png">
+<meta name="description" content="Formulario para eventos oficiales de LMC Studios ™.">
+<link rel="icon" href="/assets/avatars/lmcstudios.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap">
@@ -74,6 +91,7 @@ textarea{min-height:120px;resize:vertical}
 .opt,.btn,.sec{position:relative;overflow:hidden}
 .opt{display:flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;transition:border-color .25s,background .25s,transform .25s var(--ease)}
 .opt:hover{border-color:var(--line2);transform:translateY(-2px)}
+.opt.soon{opacity:.5;cursor:not-allowed;border-style:dashed}.opt.soon:hover{transform:none;border-color:var(--line)}.opt.soon input{cursor:not-allowed}
 .opt:has(input:checked){border-color:var(--red);background:rgba(224,33,47,.09)}
 .opt:has(input:focus-visible){box-shadow:0 0 0 3px var(--glow)}
 .opt input,td input{appearance:none;-webkit-appearance:none;display:grid;place-content:center;flex:none;width:20px;height:20px;border:1.5px solid var(--line2);border-radius:50%;background:transparent;cursor:pointer;transition:background .25s,border-color .25s}
@@ -97,9 +115,17 @@ td input{margin:auto}
 .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
 .fa{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);transition:transform .25s var(--ease),border-color .25s}
 .fa:hover{transform:translateY(-2px);border-color:var(--red)}
-.fa .x{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--red);color:#fff;font-weight:800;flex:none}
 .fa .ft{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.25}.fa small{color:var(--muted)}
-.fa .go2{font-size:.88rem;font-weight:600;color:var(--red-soft)}
+.fa .av{position:relative;display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:13px;background:#0b0b0d;border:1px solid var(--line2);transition:border-color .25s}
+.fa .av img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.fa .av.logo img{object-fit:contain;padding:6px}
+.fa .av.ini b{font:800 1.1rem var(--display);color:var(--red-soft)}
+.fa .xb{position:absolute;right:-6px;bottom:-6px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--grad);color:#fff;border:2px solid var(--bg)}
+.fa .xb svg{width:9px;height:9px}
+.fa:hover .av{border-color:var(--pink)}
+.fa .ft b{line-height:1.2;overflow-wrap:anywhere}
+.fa .go2{flex:none;font-size:.85rem;font-weight:600;color:var(--red-soft);padding:7px 14px;border:1px solid var(--line2);border-radius:999px;transition:background .25s,color .25s,border-color .25s}
+.fa:hover .go2,.fa:focus-visible .go2{background:var(--grad);border-color:transparent;color:#fff}
 
 /* botones */
 .nav-btns{display:flex;gap:14px;justify-content:center;margin-top:clamp(28px,4vw,44px)}
@@ -158,7 +184,7 @@ input[type=text]:focus,input[type=number]:focus,textarea:focus{border-color:var(
 .opt:has(input:checked){border-color:var(--pink);background:rgba(255,95,168,.1)}
 .opt input:checked,td input:checked{background:var(--grad);border-color:var(--pink)}
 .scale .opt:has(input:checked){background:var(--grad);border-color:transparent}
-.follow{border-left-color:var(--pink)}.fa:hover{border-color:var(--pink)}.fa .x{background:var(--grad)}
+.follow{border-left-color:var(--pink)}.fa:hover{border-color:var(--pink)}
 .btn{background:var(--grad);border-color:transparent}
 .btn:hover{box-shadow:0 10px 30px -10px rgba(255,95,168,.75)}
 .opt .rp{background:rgba(255,95,168,.25)}
@@ -171,24 +197,100 @@ input[type=text]:focus,input[type=number]:focus,textarea:focus{border-color:var(
 @keyframes bounce{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(var(--h)) rotate(calc(var(--r)*-1))}}
 .pp{position:fixed;z-index:200;font-size:30px;line-height:1;margin:-15px 0 0 -15px;pointer-events:none;animation:pp 1.2s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes pp{to{transform:translate(var(--x),var(--y)) rotate(40deg) scale(1.2);opacity:0}}
+
+/* Logo del hero + animaciones de entrada */
+@keyframes logoIn{0%{opacity:0;transform:scale(.3) rotate(-14deg)}60%{opacity:1;transform:scale(1.08) rotate(3deg)}100%{opacity:1;transform:none}}
+@keyframes ring{0%{opacity:.9;transform:scale(.85)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes halo{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;margin:0 auto 20px;padding:7px 16px;border:1px solid var(--line2);border-radius:999px;background:rgba(var(--bg-rgb),.6);color:var(--text2);font-size:.9rem;font-weight:500;letter-spacing:.02em}
+.hero-tag i{width:8px;height:8px;border-radius:50%;background:var(--red-soft);box-shadow:0 0 0 0 var(--glow);animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,33,47,.6)}100%{box-shadow:0 0 0 10px rgba(224,33,47,0)}}
+
+
+/* logos: nunca se recortan */
+.brand{max-width:94vw}.brand img{max-width:100%;object-fit:contain}
+.tb-logo img{object-fit:contain}
+
+/* Video de fondo (teaser) difuminado */
+.vbg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;filter:blur(16px) brightness(.6) saturate(1.1);transform:scale(1.1)}
+.vshade{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(9,9,10,.55),rgba(9,9,10,.82))}
+/* Pantalla de entrada */
+html.locked{overflow:hidden}
+html.locked .rise{animation-play-state:paused}
+#gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:rgba(9,9,10,.7);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:opacity .7s var(--ease),visibility .7s}
+#gate.out{opacity:0;visibility:hidden}
+.gate-btn{display:flex;flex-direction:column;align-items:center;gap:26px;padding:32px;background:none;border:0;color:inherit;font:inherit;text-align:center;cursor:pointer;border-radius:28px}
+.gate-logo{width:clamp(130px,28vw,200px);aspect-ratio:1;object-fit:contain;padding:12%;background:#0b0b0d;border:1px solid var(--line2);border-radius:28%;box-shadow:0 20px 60px -10px var(--glow);animation:logoIn 1s cubic-bezier(.2,.9,.25,1.15) both,gatePulse 2.4s ease-out 1s infinite;transition:transform .7s var(--ease)}
+.gate-btn:focus{outline:none}
+.gate-btn:hover .gate-logo{transform:scale(1.06) rotate(-3deg)}
+#gate.out .gate-logo{transform:scale(1.7)}
+.gate-title{font:700 clamp(1.25rem,3.6vw,1.8rem)/1.2 var(--display);letter-spacing:-.01em;color:var(--text);animation:rise .8s var(--ease) .35s both}
+.gate-title b{color:var(--red-soft);font-weight:700}
+.gate-title:after{content:"";display:block;width:44px;height:3px;margin:14px auto 0;background:var(--red);border-radius:2px;animation:blink 2.2s ease-in-out infinite}
+@keyframes gatePulse{0%{box-shadow:0 0 0 0 rgba(224,33,47,.5)}100%{box-shadow:0 0 0 38px rgba(224,33,47,0)}}
+@keyframes blink{0%,100%{opacity:.35;width:30px}50%{opacity:1;width:64px}}
+
+/* Logo de arriba: mismo glow y animación de entrada */
+.brand{position:relative;box-shadow:0 10px 40px -8px var(--glow);animation:logoIn 1.1s cubic-bezier(.2,.9,.25,1.15) backwards}
+.brand:before{content:"";position:absolute;inset:-40% -9%;z-index:-1;border-radius:50%;background:radial-gradient(ellipse,var(--glow),transparent 68%);pointer-events:none;animation:halo 3.4s ease-in-out 1s infinite}
+.brand:after{content:"";position:absolute;inset:-6px;border-radius:inherit;border:2px solid var(--red-soft);opacity:0;pointer-events:none;animation:ring 1.4s ease-out .5s both}
+.brand img{animation:brandFloat 5s ease-in-out 1.2s infinite}
+@keyframes brandFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+html.locked .brand,html.locked .brand:before,html.locked .brand img{animation-play-state:paused}
+html.locked .brand:after{display:none}
+
+/* Botones y controles más interactivos */
+.btn,.sec{translate:var(--mx,0px) var(--my,0px);transition:transform .25s var(--ease),box-shadow .25s,border-color .25s,background .25s,translate .18s ease-out}
+.btn{animation:btnBreath 3s ease-in-out infinite}
+@keyframes btnBreath{0%,100%{filter:drop-shadow(0 0 0 rgba(255,95,168,0))}50%{filter:drop-shadow(0 0 14px rgba(255,95,168,.5))}}
+.btn:hover{transform:translateY(-3px) scale(1.04);animation:none}
+.sec:hover{transform:translateY(-2px) scale(1.03)}
+.btn:active,.sec:active{transform:scale(.93)}
+.btn.loading,.btn:disabled{animation:none}
+.btn .arr{animation:nudge 1.7s ease-in-out infinite}
+.btn:hover .arr{animation:none;transform:translateX(5px)}
+.sec:hover .arr{transform:translateX(-5px)}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+.opt:hover{transform:translateY(-2px) scale(1.015)}
+.opt:active{transform:scale(.97)}
+.opt:has(input:checked){box-shadow:0 8px 24px -12px rgba(255,95,168,.7);animation:optPop .4s var(--ease)}
+@keyframes optPop{0%{transform:scale(.96)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
+.opt input:checked{animation:chk .35s var(--ease)}
+@keyframes chk{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+input[type=text],input[type=number],textarea{transition:border-color .25s,box-shadow .25s,transform .25s var(--ease)}
+input[type=text]:hover,input[type=number]:hover,textarea:hover{border-color:var(--line2)}
+input[type=text]:focus,input[type=number]:focus,textarea:focus{transform:translateY(-2px);box-shadow:0 0 0 4px rgba(255,95,168,.14),0 12px 26px -14px var(--glow)}
+.tb-logo,.note a{transition:color .2s,transform .25s var(--ease)}
+.tb-logo:hover{transform:translateY(-1px)}
 </style>
+<noscript><style>html.locked{overflow:auto}html.locked .rise{animation-play-state:running}#gate{display:none}</style></noscript>
 </head>
 <body>
+<video id="vbg" class="vbg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"><source src="/assets/teaser.mp4" type="video/mp4"></video>
+<div class="vshade" aria-hidden="true"></div>
 <div id="bg" aria-hidden="true"></div>
-<div class="topbar">Hosteado por <a class="tb-logo" href="https://minemu.net" target="_blank" rel="noopener"><img src="assets/color.png" onerror="this.onerror=null;this.src='https://lmcstudios.art/assets/color%20degradado.png'" alt=""><span>Minemu Hosting</span></a></div>
+<div id="gate" role="dialog" aria-modal="true" aria-label="Entrar al formulario">
+<button class="gate-btn" id="gateBtn" type="button">
+<img class="gate-logo" src="/assets/avatars/lmcstudios.png" onerror="this.onerror=null;this.src='https://lmcstudios.art/assets/avatars/lmcstudios.png'" alt="LMC Studios ™" width="200" height="200">
+<span class="gate-title">Haz clic para llenar el <b>formulario</b></span>
+</button>
+</div>
+<div class="topbar">Orgullosos partners de <a class="tb-logo" href="https://www.minemu.net/" target="_blank" rel="noopener"><img src="/assets/color%20degradado.png" onerror="this.onerror=null;this.src='https://lmcstudios.art/assets/color%20degradado.png'" alt="" aria-hidden="true"><span>Minemu Hosting</span></a></div>
 
 <header class="nav" id="hd">
-<a class="brand" href="https://lmcstudios.art/" aria-label="LMC Studios ™"><img src="assets/logolmc.png" onerror="this.onerror=null;this.src='https://lmcstudios.art/assets/logolmc.png'" alt="LMC Studios ™ · Minecraft Events Studio"></a>
+<a class="brand" href="https://lmcstudios.art/" aria-label="LMC Studios ™"><img src="/assets/logo-lmc-studios.png" onerror="this.onerror=null;this.src='/assets/logolmc.png'" alt="LMC Studios ™ · Minecraft Events Studio" width="1921" height="354"></a>
 </header>
 
 <section class="hero">
-<small class="rise"><b>Evento de cocina</b> en Minecraft</small>
-<h1 class="rise" style="--i:1">Coking Craft</h1>
-<p class="rise" style="--i:2">¿Crees que puedes sobrevivir a la cocina? Llena este formulario rápido y entra al desafío de cocina en Minecraft.</p>
+<div class="hero-tag rise" style="--i:3"><i aria-hidden="true"></i>Formulario para eventos oficiales de LMC Studios</div>
+<small class="rise" style="--i:4"><b>Eventos</b> de Minecraft</small>
+<h1 class="rise" style="--i:5">Inscripción</h1>
+<p class="rise" style="--i:6">Elige tu evento, cuéntanos de ti y entra al desafío.</p>
 </section>
 
 <main>
-<div class="panel rise" style="--i:3">
+<div class="panel rise" style="--i:7">
 <div id="flow">
 <div class="stp" id="stp"></div>
 <form id="f" novalidate>
@@ -203,7 +305,7 @@ input[type=text]:focus,input[type=number]:focus,textarea:focus{border-color:var(
 </div>
 <section class="msg" id="okp">
 <svg class="chk" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 27l8 8 16-17" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<h2>¡Listo, chef!</h2>
+<h2>¡Inscripción enviada!</h2>
 <p>Ya estás inscrito. Te avisaremos por Discord con los siguientes pasos.</p>
 <div class="row"><a class="btn" href="https://discord.gg/jCFjYJ5Eye">Unirme al Discord</a></div>
 </section>
@@ -211,8 +313,8 @@ input[type=text]:focus,input[type=number]:focus,textarea:focus{border-color:var(
 </main>
 
 <footer>
-<p>Evento organizado por <b>LMC Studios ™</b> y <b>Makipow</b></p>
-<nav><a href="https://lmcstudios.art/privacidad">Privacidad</a><a href="https://lmcstudios.art/cookies">Cookies</a><a href="https://lmcstudios.art/aviso-legal">Aviso legal</a></nav>
+<p>Eventos organizados por <a href="https://x.com/lmcstudi0s" target="_blank" rel="noopener"><b>LMC Studios ™</b></a> · Hosting de <a href="https://www.minemu.net/" target="_blank" rel="noopener"><b>Minemu Hosting</b></a></p>
+<nav><a href="https://lmcstudios.art/">Inicio</a><a href="https://lmcstudios.art/privacidad">Privacidad</a><a href="https://lmcstudios.art/cookies">Cookies</a><a href="https://lmcstudios.art/aviso-legal">Aviso legal</a></nav>
 <small>© 2026 LMC Studios ™. Minecraft es marca de Mojang AB; sin afiliación.</small>
 </footer>
 
@@ -222,27 +324,44 @@ input[type=text]:focus,input[type=number]:focus,textarea:focus{border-color:var(
 var ACCESS_KEY="2769c0da-628d-48eb-9abc-61593fae8726";
 var ENDPOINT="https://api.web3forms.com/submit";
 var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
-var E=["🍳","🧁","🍰","🍩","🥞","🍓","🍒","🍪","🥄","🍴","🍕","🍅","🥕","🧇","🥐","🍉","🍋","🍝"];
+var E=["🎄","🎁","⛏️","🧱","🏗️","❄️","⭐","🎅","🔔","🪵","🧊","🦌","🍪","⛄","🕯️","🌲","💎","🏆"];
 (function(){var b=document.getElementById("bg"),N=innerWidth<700?10:18;for(var i=0;i<N;i++){var e=document.createElement("span");e.textContent=E[i%E.length];e.style.cssText="--x:"+(Math.random()*94).toFixed(1)+"%;--y:"+(4+Math.random()*88).toFixed(1)+"%;--s:"+Math.round(26+Math.random()*32)+"px;--o:"+(.18+Math.random()*.16).toFixed(2)+";--d:"+(3+Math.random()*3).toFixed(1)+"s;--dl:-"+(Math.random()*6).toFixed(1)+"s;--r:"+Math.round(Math.random()*40-20)+"deg;--h:-"+Math.round(22+Math.random()*40)+"px";b.appendChild(e)}})();
 function pop(){if(RM)return;var o=document.querySelector(".panel").getBoundingClientRect(),cx=o.left+o.width/2,cy=Math.min(o.top+o.height/2,innerHeight/2);for(var i=0;i<16;i++){var k=document.createElement("span"),a=Math.PI*2*i/16,L=90+Math.random()*120;k.className="pp";k.textContent=E[i%E.length];k.style.cssText="left:"+cx+"px;top:"+cy+"px;--x:"+Math.cos(a)*L+"px;--y:"+(Math.sin(a)*L-40)+"px";document.body.appendChild(k);setTimeout(function(k){k.remove()},1300,k)}}
-var S=[
-{t:"Cuéntanos de ti",s:"Tú",d:"Solo lo básico",q:[
-{id:"mc",l:"¿Cómo te llamas en Minecraft?",k:"text",r:1},
-{id:"dc",l:"¿Y en Discord?",k:"text",r:1},
+var EVS=[{v:"LMC Battles · Build Battle navideño",k:"battles"},{v:"Próximamente · Nuevo evento",k:"coking",soon:1}];
+var REG={id:"reg",l:"Acepto las reglas del evento y que usen mis datos solo para la inscripción",k:"radio",o:["Sí, acepto"],r:1,p:1};
+var ABOUT={t:"Cuéntanos de ti",s:"Tú",d:"Solo lo básico",q:[
+{id:"mc",l:"¿Cuál es tu nombre de Minecraft?",k:"text",r:1},
+{id:"dc",l:"¿Cuál es tu usuario de Discord?",k:"text",r:1},
 {id:"edad",l:"¿Cuántos años tienes?",k:"number"},
 {id:"prem",l:"¿Tu cuenta es premium?",k:"radio",o:["Premium","No premium"],r:1},
-{id:"ed",l:"¿Qué edición juegas?",k:"radio",o:["Java","Bedrock","Ambas"],r:1}]},
-{t:"Para el día del evento",s:"Evento",d:"Últimas preguntas y listo",q:[
-{id:"ev",l:"¿Ya has jugado eventos de Minecraft?",k:"radio",o:["Sí, varios","Alguno","Sería el primero"],r:1},
-{id:"mic",l:"¿Tienes micrófono para Discord?",k:"radio",o:["Sí","No"],r:1},
+{id:"ed",l:"¿Qué edición juegas?",k:"radio",o:["Java","Bedrock","Ambas"],r:1}]};
+var EXPER={t:"Tu experiencia",s:"Experiencia",d:"Queremos conocerte como jugador",q:[
+{id:"why",l:"¿Por qué quieres entrar al evento? Responde detalladamente",k:"area",r:1},
+{id:"hrs",l:"¿Cuántas horas tienes en Minecraft?",k:"text",r:1},
+{id:"prev",l:"¿Has participado en otros eventos? Menciónalos",k:"area",r:1},
+{id:"mic",l:"¿Tienes micrófono para Discord?",k:"radio",o:["Sí","No"],r:1}]};
+var STR={id:"str",l:"En caso de ser streamer, déjanos tu link",k:"text",h:"tienes más probabilidad de ser invitado si eres streamer"};
+/* Cada evento tiene sus propias preguntas. "coking" queda listo para activarse cuando se anuncie (enero): quita soon:1 en EVS */
+var EVENTS={
+battles:[ABOUT,EXPER,{t:"Build Battle navideño",s:"Evento",d:"Últimas preguntas y listo",q:[
+{id:"bb",l:"¿Has jugado Build Battle antes?",k:"radio",o:["Sí, varias veces","Alguna vez","Sería la primera"],r:1},
+{id:"niv",l:"Del 1 al 5, ¿qué nivel de construcción tienes?",k:"scale"},
+{id:"est",l:"¿Qué estilos de construcción te gustan?",k:"check",o:["Orgánico","Medieval","Moderno","Fantasía","Navideño","Terraforming"]},
+{id:"disp",l:"¿Cuándo puedes jugar?",k:"check",o:["Mañana","Tarde","Noche"]},
+STR,REG]}],
+coking:[ABOUT,EXPER,{t:"Para el día del evento",s:"Evento",d:"Últimas preguntas y listo",q:[
 {id:"vel",l:"Del 1 al 5, ¿qué tan rápido eres crafteando?",k:"scale"},
 {id:"disp",l:"¿Cuándo puedes jugar?",k:"check",o:["Mañana","Tarde","Noche"]},
-{id:"reg",l:"Acepto las reglas del evento y que usen mis datos solo para la inscripción",k:"radio",o:["Sí, acepto"],r:1,p:1}]}
-];
+STR,REG]}]};
+var EVSTEP={t:"Elige tu evento",s:"Evento",d:"¿A cuál te quieres inscribir?",q:[
+{id:"ev",l:"Evento",k:"radio",o:EVS.map(function(e){return e.v}),dis:EVS.filter(function(e){return e.soon}).map(function(e){return e.v}),r:1}]};
+var curEv="battles",S=[EVSTEP].concat(EVENTS[curEv]);
+
 var f=document.getElementById("f"),hd=document.getElementById("hd"),stepsEl=document.getElementById("steps"),stp=document.getElementById("stp"),bk=document.getElementById("bk"),nx=document.getElementById("nx"),nxt=document.getElementById("nxt"),hi=document.getElementById("hi"),er=document.getElementById("sendErr");
 var n=0,all=[],panels=[],stEls=[],lnEls=[],cur=0,last=S.length-1;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function opt(type,name,v){var l=el("label","opt"),i=el("input");i.type=type;i.name=name;i.value=v;l.appendChild(i);l.appendChild(el("span",null,v));return l}
+function opt(type,name,v,dis){var l=el("label","opt"),i=el("input");if(dis){i.disabled=true;l.classList.add("soon")}i.type=type;i.name=name;i.value=v;l.appendChild(i);l.appendChild(el("span",null,v));return l}
+function build(){stepsEl.innerHTML="";stp.innerHTML="";all=[];panels=[];stEls=[];lnEls=[];n=0;cur=0;last=S.length-1;
 S.forEach(function(s,si){
 var pan=el("div","step"),qs=el("div","qs");pan.appendChild(el("h2",null,s.t));pan.appendChild(el("p","sub",s.d));pan.appendChild(qs);
 s.q.forEach(function(q,qi){
@@ -256,7 +375,7 @@ if(["radio","check","scale","grid"].indexOf(q.k)>-1)lab.className="l";else lab.h
 d.appendChild(lab);
 if(q.k==="text"||q.k==="number"){var i=el("input");i.type=q.k==="number"?"number":"text";i.id="i"+q.id;i.name=q.id;if(q.k==="number"){i.min=5;i.max=99;i.inputMode="numeric"}d.appendChild(i)}
 else if(q.k==="area"){var t=el("textarea");t.id="i"+q.id;t.name=q.id;d.appendChild(t)}
-else if(q.k==="radio"||q.k==="check"){var ow=el("div","opts");q.o.forEach(function(v){ow.appendChild(opt(q.k==="radio"?"radio":"checkbox",q.id,v))});d.appendChild(ow)}
+else if(q.k==="radio"||q.k==="check"){var ow=el("div","opts");q.o.forEach(function(v){ow.appendChild(opt(q.k==="radio"?"radio":"checkbox",q.id,v,q.dis&&q.dis.indexOf(v)>-1))});d.appendChild(ow)}
 else if(q.k==="scale"){var sc=el("div","scale");[1,2,3,4,5].forEach(function(v){sc.appendChild(opt("radio",q.id,String(v)))});d.appendChild(sc)}
 else if(q.k==="grid"){var g=el("div","grid"),tb=el("table"),hr=el("tr");hr.appendChild(el("th"));q.cols.forEach(function(c){hr.appendChild(el("th",null,c))});tb.appendChild(hr);
 q.rows.forEach(function(rw){var tr=el("tr");tr.appendChild(el("td",null,rw));q.cols.forEach(function(c){var td=el("td"),cb=el("input");cb.type="checkbox";cb.name=q.id;cb.value=rw+": "+c;cb.setAttribute("aria-label",rw+", "+c);td.appendChild(cb);tr.appendChild(td)});tb.appendChild(tr)});
@@ -266,20 +385,20 @@ d.appendChild(el("div","err","Esta pregunta es obligatoria."));
 qs.appendChild(d)});
 stepsEl.appendChild(pan);panels.push(pan);
 if(si>0){var ln=el("div","ln");ln.appendChild(el("i"));stp.appendChild(ln);lnEls.push(ln)}
-var st=el("div","st"),b=el("b",null,String(si+1));st.appendChild(b);st.appendChild(el("span",null,s.s));stp.appendChild(st);stEls.push(st)});
+var st=el("div","st"),b=el("b",null,String(si+1));st.appendChild(b);st.appendChild(el("span",null,s.s));stp.appendChild(st);stEls.push(st)})}
 function val(q){
 if(q.k==="radio"||q.k==="scale"){var r=f.querySelector('input[name="'+q.id+'"]:checked');return r?r.value:""}
 if(q.k==="check"||q.k==="grid"){return Array.prototype.map.call(f.querySelectorAll('input[name="'+q.id+'"]:checked'),function(x){return x.value}).join(", ")}
 var x=f.elements[q.id];return x&&x.value?x.value.trim():""}
 function check(si){var first=null;
-all.forEach(function(q){if(q.step!==si)return;var d=f.querySelector('.q[data-id="'+q.id+'"]');var bad=q.r&&!val(q);d.classList.remove("bad");if(bad){d.classList.add("bad");if(!first)first=d}});
+all.forEach(function(q){if(q.step!==si)return;var d=f.querySelector('.q[data-id="'+q.id+'"]');var bad=q.r&&!val(q),msg="Esta pregunta es obligatoria.",v=val(q);if(!bad&&q.k==="number"&&v&&(!/^\d+$/.test(v)||+v<5||+v>99)){bad=true;msg="Escribe una edad válida (de 5 a 99)."}d.querySelector(".err").textContent=msg;d.classList.remove("bad");if(bad){d.classList.add("bad");if(!first)first=d}});
 if(first)first.scrollIntoView({behavior:"smooth",block:"center"});
 return !first}
 f.addEventListener("input",function(e){var d=e.target.closest&&e.target.closest(".q");if(d)d.classList.remove("bad")});
 f.addEventListener("change",function(e){var d=e.target.closest&&e.target.closest(".q");if(d)d.classList.remove("bad")});
 function render(dir){
 panels.forEach(function(p,i){p.style.display=i===cur?"block":"none";p.classList.remove("in-r","in-l");if(i===cur&&dir){void p.offsetWidth;p.classList.add(dir>0?"in-r":"in-l")}});
-stEls.forEach(function(s,i){s.classList.toggle("on",i===cur);s.classList.toggle("dn",i<cur)});
+stEls.forEach(function(s,i){s.classList.toggle("on",i===cur);s.classList.toggle("dn",i<cur);if(i===cur)s.setAttribute("aria-current","step");else s.removeAttribute("aria-current")});
 lnEls.forEach(function(l,i){l.classList.toggle("dn",i<cur)});
 hd.style.setProperty("--p",((cur+1)/S.length*100)+"%");
 bk.style.visibility=cur===0?"hidden":"visible";
@@ -297,22 +416,35 @@ f.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName===
 var fw=el("div","follow");
 fw.appendChild(el("h3",null,"Sigue estas cuentas en X"));
 fw.appendChild(el("p",null,"Para tener más posibilidades de entrar al evento, síguelas antes de enviar tu inscripción."));
-var fg=el("div","fg");
-[["https://x.com/lmcstudi0s","LMC Studios ™","@lmcstudi0s"],["https://x.com/Makipow03","Makipow","@Makipow03"],["https://x.com/MinemuNetwork","Minemu Network","@MinemuNetwork"]].forEach(function(a){
-var l=el("a","fa");l.href=a[0];l.target="_blank";l.rel="noopener";
-l.appendChild(el("span","x","X"));
-var tx=el("span","ft");tx.appendChild(el("b",null,a[1]));tx.appendChild(el("small",null,a[2]));l.appendChild(tx);
+var fg=el("div","fg"),XI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+var ACC=[
+{u:"lmcstudi0s",n:"LMC Studios ™",h:"@lmcstudi0s",img:["/assets/avatars/lmcstudios.png","/assets/lmcstudios.png"],logo:1},
+{u:"Makipow03",n:"Makipow",h:"@Makipow03",img:["/assets/7TVSJAlh_400x400.jpg"]},
+{u:"MinemuNetwork",n:"Minemu Network",h:"@MinemuNetwork",img:["/assets/color%20degradado.png"],logo:1}
+];
+function avatar(a){
+var w=el("span","av"+(a.logo?" logo":"")),im=new Image(),i=0;
+im.alt="";im.width=46;im.height=46;im.decoding="async";
+im.onerror=function(){i++;if(i<a.img.length){im.src=a.img[i]}else{im.remove();w.classList.add("ini");w.insertBefore(el("b",null,a.n.charAt(0)),w.firstChild)}};
+im.src=a.img[0];w.appendChild(im);
+var xb=el("span","xb");xb.innerHTML=XI;w.appendChild(xb);return w}
+ACC.forEach(function(a){
+var l=el("a","fa");l.href="https://x.com/intent/follow?screen_name="+a.u;l.target="_blank";l.rel="noopener";
+l.setAttribute("aria-label","Seguir a "+a.n+" ("+a.h+") en X");
+l.appendChild(avatar(a));
+var tx=el("span","ft");tx.appendChild(el("b",null,a.n));tx.appendChild(el("small",null,a.h));l.appendChild(tx);
 l.appendChild(el("span","go2","Seguir"));fg.appendChild(l)});
 fw.appendChild(fg);
-panels[last].insertBefore(fw,panels[last].querySelector(".qs"));
-render(0);
+function mount(sel){build();panels[last].insertBefore(fw,panels[last].querySelector(".qs"));if(sel){var r=f.querySelector('input[name="ev"]');Array.prototype.forEach.call(f.querySelectorAll('input[name="ev"]'),function(x){if(x.value===sel)x.checked=true})}render(0)}
+mount();
+f.addEventListener("change",function(e){if(e.target.name!=="ev")return;var v=e.target.value,ev=EVS.filter(function(x){return x.v===v})[0],h1=document.querySelector(".hero h1"),sm=document.querySelector(".hero small"),n=v.split(" · ");h1.textContent=n[0];sm.textContent=n[1]||"";if(ev&&ev.k!==curEv){curEv=ev.k;S=[EVSTEP].concat(EVENTS[curEv]);mount(v)}});
 addEventListener("click",function(e){if(RM)return;var t=e.target.closest&&e.target.closest(".btn,.sec,.opt");if(!t)return;
 var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,p=document.createElement("span");p.className="rp";
 p.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(e.clientX-r.left-d/2)+"px;top:"+(e.clientY-r.top-d/2)+"px";t.appendChild(p);setTimeout(function(){p.remove()},700)},true);
 f.addEventListener("submit",function(e){
 e.preventDefault();er.hidden=true;
 for(var i=0;i<=last;i++){if(!check(i)){if(i!==cur){cur=i;render(-1)}check(i);return}}
-var data={access_key:ACCESS_KEY,subject:"Inscripción Coking Craft: "+val(all[0]),from_name:"Formulario Coking Craft",botcheck:hi.value};
+var data={access_key:ACCESS_KEY,subject:"Inscripción "+val(all[0]).split(" · ")[0]+": "+val(all[1]),from_name:"Formulario de eventos LMC Studios",botcheck:hi.value};
 all.forEach(function(q){if(!q.p)data[q.n+". "+q.l]=val(q)||"(sin respuesta)"});
 nx.disabled=true;nx.classList.add("loading");nxt.textContent="Enviando";
 fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
@@ -322,6 +454,33 @@ if(j&&j.success){document.getElementById("flow").style.display="none";document.g
 else throw new Error((j&&j.message)||"fail")})
 .catch(function(x){console.error("Error de envío:",x&&x.message||x);er.hidden=false})
 .then(function(){nx.disabled=false;nx.classList.remove("loading");render(0)})});
+})();
+</script>
+<script>
+(function(){
+var g=document.getElementById("gate"),b=document.getElementById("gateBtn"),v=document.getElementById("vbg"),H=document.documentElement;
+var rm=matchMedia("(prefers-reduced-motion:reduce)").matches,sd=navigator.connection&&navigator.connection.saveData;
+function play(){if(!v)return;try{v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+if(v){if(sd||rm){v.remove();v=null}else play()}
+function open(){if(g.classList.contains("out"))return;g.classList.add("out");H.classList.remove("locked");play();setTimeout(function(){g.remove()},750)}
+b.addEventListener("click",open);
+try{b.focus({preventScroll:true})}catch(e){}
+})();
+
+/* botones "magnéticos": siguen un poco al cursor */
+(function(){
+if(matchMedia("(prefers-reduced-motion:reduce)").matches||!matchMedia("(pointer:fine)").matches)return;
+var cur=null;
+function reset(el){if(el){el.style.removeProperty("--mx");el.style.removeProperty("--my")}}
+document.addEventListener("pointermove",function(e){
+var t=e.target.closest&&e.target.closest(".btn,.sec");
+if(cur&&cur!==t){reset(cur);cur=null}
+if(!t||t.disabled)return;
+var r=t.getBoundingClientRect();
+t.style.setProperty("--mx",((e.clientX-r.left-r.width/2)*.14).toFixed(1)+"px");
+t.style.setProperty("--my",((e.clientY-r.top-r.height/2)*.22).toFixed(1)+"px");
+cur=t});
+document.addEventListener("pointerleave",function(){reset(cur);cur=null});
 })();
 </script>
 </body>
