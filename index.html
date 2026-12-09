@@ -91,6 +91,7 @@ textarea{min-height:120px;resize:vertical}
 .opt,.btn,.sec{position:relative;overflow:hidden}
 .opt{display:flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;transition:border-color .25s,background .25s,transform .25s var(--ease)}
 .opt:hover{border-color:var(--line2);transform:translateY(-2px)}
+.q.off{display:none}
 .opt.soon{opacity:.5;cursor:not-allowed;border-style:dashed}.opt.soon:hover{transform:none;border-color:var(--line)}.opt.soon input{cursor:not-allowed}
 .opt:has(input:checked){border-color:var(--red);background:rgba(224,33,47,.09)}
 .opt:has(input:focus-visible){box-shadow:0 0 0 3px var(--glow)}
@@ -348,19 +349,20 @@ var EXPER={t:"Tu experiencia",s:"Experiencia",d:"Queremos conocerte como jugador
 {id:"hrs",l:"¿Cuántas horas tienes en Minecraft?",k:"text",r:1},
 {id:"prev",l:"¿Has participado en otros eventos? Menciónalos",k:"area",r:1},
 {id:"mic",l:"¿Tienes micrófono para Discord?",k:"radio",o:["Sí","No"],r:1}]};
-var STR={id:"str",l:"En caso de ser streamer, déjanos tu link",k:"text",h:"tienes más probabilidad de ser invitado si eres streamer"};
+var STR1={id:"estr",l:"¿Eres streamer?",k:"radio",o:["Sí","No"],r:1,h:"tienes más probabilidad de ser invitado si eres streamer"};
+var STR2={id:"str",l:"Deja el enlace de tu red social principal",k:"text",r:1,cond:["estr","Sí"],ph:"Ej: https://kick.com/tuusuario"};
 /* Cada evento tiene sus propias preguntas. "coking" queda listo para activarse cuando se anuncie (enero): quita soon:1 en EVS */
 var EVENTS={
 battles:[ABOUT,EXPER,{t:"Build Battle navideño",s:"Evento",d:"Últimas preguntas y listo",q:[
 {id:"bb",l:"¿Has jugado Build Battle antes?",k:"radio",o:["Sí, varias veces","Alguna vez","Sería la primera"],r:1},
 {id:"niv",l:"Del 1 al 5, ¿qué nivel de construcción tienes?",k:"scale"},
 {id:"est",l:"¿Qué estilos de construcción te gustan?",k:"check",o:["Orgánico","Medieval","Moderno","Fantasía","Navideño","Terraforming"]},
-{id:"disp",l:"¿Cuándo puedes jugar?",k:"check",o:["Mañana","Tarde","Noche"]},
-STR,REG]}],
+{id:"disp",l:"¿Cuál es tu horario de juego: por la mañana, tarde o noche?",k:"check",o:["Mañana","Tarde","Noche"]},
+STR1,STR2,REG]}],
 coking:[ABOUT,EXPER,{t:"Para el día del evento",s:"Evento",d:"Últimas preguntas y listo",q:[
 {id:"vel",l:"Del 1 al 5, ¿qué tan rápido eres crafteando?",k:"scale"},
-{id:"disp",l:"¿Cuándo puedes jugar?",k:"check",o:["Mañana","Tarde","Noche"]},
-STR,REG]}]};
+{id:"disp",l:"¿Cuál es tu horario de juego: por la mañana, tarde o noche?",k:"check",o:["Mañana","Tarde","Noche"]},
+STR1,STR2,REG]}]};
 var EVSTEP={t:"Elige tu evento",s:"Evento",d:"¿A cuál te quieres inscribir?",q:[
 {id:"ev",l:"Evento",k:"radio",o:EVS.map(function(e){return e.v}),dis:EVS.filter(function(e){return e.soon}).map(function(e){return e.v}),r:1}]};
 var curEv="battles",S=[EVSTEP].concat(EVENTS[curEv]);
@@ -374,14 +376,14 @@ S.forEach(function(s,si){
 var pan=el("div","step"),qs=el("div","qs");pan.appendChild(el("h2",null,s.t));pan.appendChild(el("p","sub",s.d));pan.appendChild(qs);
 s.q.forEach(function(q,qi){
 q.step=si;all.push(q);n++;q.n=n;
-var d=el("div","q");d.dataset.id=q.id;d.style.animationDelay=(qi*60)+"ms";
+var d=el("div","q");d.dataset.id=q.id;if(q.cond)d.classList.add("off");d.style.animationDelay=(qi*60)+"ms";
 if(q.k==="area"||q.k==="grid"||(q.k==="check"&&q.o.length>4)||(q.k==="radio"&&q.o.length>3)||q.p)d.classList.add("full");
 var lab=el("label",null,n+". "+q.l);
 if(q.r)lab.appendChild(el("span","req"," *"));
 if(q.h)lab.appendChild(el("span","hint"," ("+q.h+")"));
 if(["radio","check","scale","grid"].indexOf(q.k)>-1)lab.className="l";else lab.htmlFor="i"+q.id;
 d.appendChild(lab);
-if(q.k==="text"||q.k==="number"){var i=el("input");i.type=q.k==="number"?"number":"text";i.id="i"+q.id;i.name=q.id;if(q.k==="number"){i.min=5;i.max=99;i.inputMode="numeric"}d.appendChild(i)}
+if(q.k==="text"||q.k==="number"){var i=el("input");i.type=q.k==="number"?"number":"text";i.id="i"+q.id;i.name=q.id;if(q.ph)i.placeholder=q.ph;if(q.k==="number"){i.min=5;i.max=99;i.inputMode="numeric"}d.appendChild(i)}
 else if(q.k==="area"){var t=el("textarea");t.id="i"+q.id;t.name=q.id;t.maxLength=500;d.appendChild(t)}
 else if(q.k==="radio"||q.k==="check"){var ow=el("div","opts");q.o.forEach(function(v){ow.appendChild(opt(q.k==="radio"?"radio":"checkbox",q.id,v,q.dis&&q.dis.indexOf(v)>-1))});d.appendChild(ow)}
 else if(q.k==="scale"){var sc=el("div","scale");[1,2,3,4,5].forEach(function(v){sc.appendChild(opt("radio",q.id,String(v)))});d.appendChild(sc)}
@@ -399,7 +401,7 @@ if(q.k==="radio"||q.k==="scale"){var r=f.querySelector('input[name="'+q.id+'"]:c
 if(q.k==="check"||q.k==="grid"){return Array.prototype.map.call(f.querySelectorAll('input[name="'+q.id+'"]:checked'),function(x){return x.value}).join(", ")}
 var x=f.elements[q.id];return x&&x.value?x.value.trim():""}
 function check(si){var first=null;
-all.forEach(function(q){if(q.step!==si)return;var d=f.querySelector('.q[data-id="'+q.id+'"]');var bad=q.r&&!val(q),msg="Esta pregunta es obligatoria.",v=val(q);if(!bad&&q.k==="number"&&v&&(!/^\d+$/.test(v)||+v<5||+v>99)){bad=true;msg="Escribe una edad válida (de 5 a 99)."}d.querySelector(".err").textContent=msg;d.classList.remove("bad");if(bad){d.classList.add("bad");if(!first)first=d}});
+all.forEach(function(q){if(q.step!==si)return;var d=f.querySelector('.q[data-id="'+q.id+'"]');if(q.cond&&d.classList.contains("off")){d.classList.remove("bad");return}var bad=q.r&&!val(q),msg="Esta pregunta es obligatoria.",v=val(q);if(!bad&&q.k==="number"&&v&&(!/^\d+$/.test(v)||+v<5||+v>99)){bad=true;msg="Escribe una edad válida (de 5 a 99)."}d.querySelector(".err").textContent=msg;d.classList.remove("bad");if(bad){d.classList.add("bad");if(!first)first=d}});
 if(first)first.scrollIntoView({behavior:"smooth",block:"center"});
 return !first}
 f.addEventListener("input",function(e){var d=e.target.closest&&e.target.closest(".q");if(d)d.classList.remove("bad")});
@@ -427,7 +429,6 @@ fw.appendChild(el("p",null,"Para tener más posibilidades de entrar al evento, s
 var fg=el("div","fg"),XI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
 var ACC=[
 {u:"lmcstudi0s",n:"LMC Studios ™",h:"@lmcstudi0s",img:["/assets/avatars/lmcstudios.png","/assets/lmcstudios.png"],logo:1},
-{u:"Makipow03",n:"Makipow",h:"@Makipow03",img:["/assets/7TVSJAlh_400x400.jpg"]},
 {u:"MinemuNetwork",n:"Minemu Network",h:"@MinemuNetwork",img:["/assets/color%20degradado.png"],logo:1}
 ];
 function avatar(a){
@@ -443,6 +444,8 @@ l.appendChild(avatar(a));
 var tx=el("span","ft");tx.appendChild(el("b",null,a.n));tx.appendChild(el("small",null,a.h));l.appendChild(tx);
 l.appendChild(el("span","go2","Seguir"));fg.appendChild(l)});
 fw.appendChild(fg);
+function upd(){all.forEach(function(q){if(!q.cond)return;var d=f.querySelector('.q[data-id="'+q.id+'"]'),on=val({id:q.cond[0],k:"radio"})===q.cond[1];d.classList.toggle("off",!on);if(!on){var x=f.elements[q.id];if(x)x.value=""}})}
+f.addEventListener("change",upd);
 function mount(sel){build();panels[last].insertBefore(fw,panels[last].querySelector(".qs"));if(sel){var r=f.querySelector('input[name="ev"]');Array.prototype.forEach.call(f.querySelectorAll('input[name="ev"]'),function(x){if(x.value===sel)x.checked=true})}render(0)}
 mount();
 f.addEventListener("change",function(e){if(e.target.name!=="ev")return;var v=e.target.value,ev=EVS.filter(function(x){return x.v===v})[0],h1=document.querySelector(".hero h1"),sm=document.querySelector(".hero small"),n=v.split(" · ");h1.textContent=n[0];sm.textContent=n[1]||"";if(ev&&ev.k!==curEv){curEv=ev.k;S=[EVSTEP].concat(EVENTS[curEv]);mount(v)}});
@@ -453,7 +456,7 @@ f.addEventListener("submit",function(e){
 e.preventDefault();er.hidden=true;
 for(var i=0;i<=last;i++){if(!check(i)){if(i!==cur){cur=i;render(-1)}check(i);return}}
 var evn=val(all[0]).split(" · ")[0],lines=[];
-all.forEach(function(q){if(!q.p&&q.id!=="ev")lines.push("**"+q.l+"**\n"+((val(q)||"(sin respuesta)").slice(0,500)))});
+all.forEach(function(q){if(q.cond&&val({id:q.cond[0],k:"radio"})!==q.cond[1])return;if(!q.p&&q.id!=="ev")lines.push("**"+q.l+"**\n"+((val(q)||"(sin respuesta)").slice(0,500)))});
 var data={nombre:val(all[1]),correo:"inscripciones@lmcstudios.art",asunto:"Inscripción "+evn,mensaje:"Evento: "+evn+"\n\n"+lines.join("\n\n"),presupuesto:"-",plataforma:"Discord",usuario:val(all[2]),_honey:hi.value};
 nx.disabled=true;nx.classList.add("loading");nxt.textContent="Enviando";
 var ac=new AbortController(),to=setTimeout(function(){ac.abort()},20000);
