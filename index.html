@@ -191,7 +191,7 @@ footer small{font-size:.82rem}
 <script>
 (function(){
 /* Web3Forms: crea tu clave gratis en https://web3forms.com (llega al correo con el que la registres) */
-var ACCESS_KEY="TU_ACCESS_KEY_AQUI";
+var ACCESS_KEY="2769c0da-628d-48eb-9abc-61593fae8726";
 var ENDPOINT="https://api.web3forms.com/submit";
 var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 var S=[
@@ -308,8 +308,8 @@ fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept
 .then(function(r){return r.json()})
 .then(function(j){
 if(j&&j.success){document.getElementById("flow").style.display="none";document.getElementById("okp").style.display="block";hd.style.setProperty("--p","100%");document.querySelector(".panel").scrollIntoView({behavior:"smooth",block:"center"})}
-else throw new Error("fail")})
-.catch(function(){er.hidden=false})
+else throw new Error((j&&j.message)||"fail")})
+.catch(function(x){console.error("Error de envío:",x&&x.message||x);er.hidden=false})
 .then(function(){nx.disabled=false;nx.classList.remove("loading");render(0)})});
 })();
 </script>
